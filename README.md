@@ -41,4 +41,4 @@ not flag a misuse case that threatens nothing (D8).
 
 ## Provenance
 This is a new implementation written in December 2026 from the paper's
-description, with AI assistance. The case-study links were read from the figures.
+description. The case-study links were read from the figures.
