@@ -1,0 +1,30 @@
+# E-banking case study: single source for every diagram view.
+system: E-Banking System
+actors:
+  - {id: A01, name: Customer}
+mis_actors:
+  - {id: MA01, name: Hacker}
+use_cases:
+  - {id: UC01, name: Login, actor: Customer}
+  - {id: UC02, name: Balance Inquiry, actor: Customer}
+  - {id: UC03, name: Funds Transfer, actor: Customer}
+  - {id: UC04, name: Logout, actor: Customer}
+misuse_cases:
+  - {id: MC01, name: Brute-Force Attack, actor: Hacker}
+  - {id: MC02, name: Unauthorized Login Attempt, actor: Hacker}
+  - {id: MC03, name: Session Hijacking, actor: Hacker}
+  - {id: MC04, name: Bypass 2FA, actor: Hacker}
+security_use_cases:
+  - {id: SC01, name: Rate Limiting}
+  - {id: SC02, name: Two-Factor Authentication}
+  - {id: SC03, name: Secure Session Management}
+  - {id: SC04, name: Anomaly Detection & Alerting}
+relationships:
+  - {type: threatens, source: MC01, target: UC01}
+  - {type: threatens, source: MC02, target: UC01}
+  - {type: threatens, source: MC03, target: UC03}
+  - {type: threatens, source: MC04, target: SC02}   # second-order threat
+  - {type: mitigates, source: SC01, target: MC01}
+  - {type: mitigates, source: SC02, target: MC02}
+  - {type: mitigates, source: SC03, target: MC03}
+  - {type: mitigates, source: SC04, target: MC04}

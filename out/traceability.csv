@@ -1,0 +1,5 @@
+misuse_case,threatens,mitigated_by
+MC01 Brute-Force Attack,UC01 Login,SC01 Rate Limiting
+MC02 Unauthorized Login Attempt,UC01 Login,SC02 Two-Factor Authentication
+MC03 Session Hijacking,UC03 Funds Transfer,SC03 Secure Session Management
+MC04 Bypass 2FA,SC02 Two-Factor Authentication,SC04 Anomaly Detection & Alerting

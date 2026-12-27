@@ -1,0 +1,55 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 20
+skinparam ArrowFontSize 18
+skinparam nodesep 12
+skinparam ranksep 22
+skinparam usecase {
+  BackgroundColor White
+  BorderColor Black
+  BackgroundColor<<misuse>> Black
+  FontColor<<misuse>> White
+  BackgroundColor<<security>> #D9D9D9
+}
+skinparam actor {
+  BackgroundColor White
+  BorderColor Black
+  BackgroundColor<<mis-actor>> Black
+}
+hide stereotype
+
+actor "Customer" as N0
+actor "Hacker" as N1 <<mis-actor>>
+  usecase "Brute-Force\nAttack" as N6 <<misuse>>
+  usecase "Unauthorized\nLogin Attempt" as N7 <<misuse>>
+  usecase "Session\nHijacking" as N8 <<misuse>>
+  usecase "Bypass 2FA" as N9 <<misuse>>
+rectangle "E-Banking System" {
+  usecase "Login" as N2
+  usecase "Balance Inquiry" as N3
+  usecase "Funds Transfer" as N4
+  usecase "Logout" as N5
+  usecase "Rate Limiting" as N10 <<security>>
+  usecase "Two-Factor\nAuthentication" as N11 <<security>>
+  usecase "Secure Session\nManagement" as N12 <<security>>
+  usecase "Anomaly\nDetection &\nAlerting" as N13 <<security>>
+}
+N2 -- N0
+N3 -- N0
+N4 -- N0
+N5 -- N0
+N1 -- N6
+N1 -- N7
+N1 -- N8
+N1 -- N9
+N6 -[#C00000,dashed]-> N2 : <color:#C00000>threatens
+N7 -[#C00000,dashed]-> N2 : <color:#C00000>threatens
+N8 -[#C00000,dashed]-> N4 : <color:#C00000>threatens
+N9 -[#C00000,dashed]-> N11 : <color:#C00000>threatens
+N6 <-[#00703C]- N10 : <color:#00703C>mitigates
+N7 <-[#00703C]- N11 : <color:#00703C>mitigates
+N8 <-[#00703C]- N12 : <color:#00703C>mitigates
+N9 <-[#00703C]- N13 : <color:#00703C>mitigates
+@enduml

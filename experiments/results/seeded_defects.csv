@@ -1,0 +1,19 @@
+model_set,defect,description,trials,detected_R1_R3,detected_all_checks,plain_plantuml
+case_study,none,Defect-free model,100,0,0,
+case_study,D1,Misuse case with no control,100,100,100,accepted
+case_study,D2,Control that mitigates nothing,100,100,100,accepted
+case_study,D3,threatens points to an actor,100,100,100,accepted
+case_study,D4,Mistyped id in a link,100,100,100,accepted
+case_study,D5,Reversed mitigates link,100,100,100,accepted
+case_study,D6,Duplicate id,100,0,100,accepted
+case_study,D7,"Two controls swapped (valid types, wrong meaning)",100,0,0,accepted
+case_study,D8,Misuse case that threatens nothing,100,0,0,accepted
+synthetic,none,Defect-free model,100,0,0,
+synthetic,D1,Misuse case with no control,100,100,100,
+synthetic,D2,Control that mitigates nothing,100,100,100,
+synthetic,D3,threatens points to an actor,100,100,100,
+synthetic,D4,Mistyped id in a link,100,59,100,
+synthetic,D5,Reversed mitigates link,100,9,100,
+synthetic,D6,Duplicate id,100,0,100,
+synthetic,D7,"Two controls swapped (valid types, wrong meaning)",100,0,0,
+synthetic,D8,Misuse case that threatens nothing,100,0,0,

@@ -1,0 +1,12 @@
+// Attack tree for the goal "Steal Funds" (drawn by hand, not generated from the YAML model).
+// dot -Tpng -Gdpi=300 models/attack_tree.dot -o figures/attack_tree.png
+digraph { rankdir=LR; nodesep=0.08; ranksep=0.3; margin=0;
+  node [shape=box, fontname="Liberation Sans", fontsize=11, height=0.25, margin="0.07,0.03"];
+  edge [arrowsize=0.6, fontname="Liberation Sans", fontsize=10];
+  G [label="Steal Funds\n(attacker goal)", style=filled, fillcolor="#D9D9D9"];
+  C [label="Compromise\nCredentials"]; S [label="Hijack Active\nSession"]; B [label="Abuse Backend\nInterfaces"];
+  G -> C [label="OR"]; G -> S [label="OR"]; G -> B [label="OR"];
+  C -> {c1 [label="Brute-force password guessing"] c2 [label="Phishing / social engineering"] c3 [label="Credential stuffing"]};
+  S -> {s1 [label="Steal session cookie"] s2 [label="Session fixation"]};
+  B -> {b1 [label="Forged API requests"] b2 [label="Parameter tampering"]};
+}
